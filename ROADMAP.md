@@ -10,10 +10,12 @@
 - [x] Create the GitHub repository under SHAPELESS GOAT STUDIOS.
 - [x] Document the initial project vision and systems.
 - [x] Add design documents for the expanded engine systems and compatibility goals.
+- [x] Document planned 2D, cross-platform, and renderer-backend directions.
 - [ ] Review and refine the repository documentation.
 - [ ] Select the initial source-distribution and proprietary licensing model.
-- [ ] Define the first supported development platform and exact OS/hardware matrix.
+- [ ] Define the first supported platform and exact OS/hardware matrix.
 - [ ] Decide whether Windows XP SP3 is a supported baseline for the runtime, editor, tools, or a defined subset.
+- [ ] Decide the initial Direct3D, OpenGL, Vulkan, and native Apple renderer targets.
 - [ ] Record technical decision documents for core architecture.
 
 ## Stage 1 — Technical foundations
@@ -26,15 +28,22 @@
 - [ ] Design a capability-detection and fallback system.
 - [ ] Define CPU job scheduling, worker budgets, and task priorities.
 - [ ] Define renderer backend abstraction and legacy/modern feature separation.
+- [ ] Define platform abstraction for windowing, files, input, audio, and application lifecycle.
 - [ ] Establish automated tests and continuous integration.
 - [ ] Create a minimal runtime prototype.
 
-## Stage 2 — Runtime and performance foundations
+## Stage 2 — Runtime, rendering, and performance foundations
 
 - [ ] Windowing and input.
 - [ ] Basic renderer and world display.
-- [ ] Prototype the legacy renderer path for the oldest supported graphics API.
-- [ ] Prototype a modern renderer backend for supported systems.
+- [ ] Prototype Relay's own renderer architecture.
+- [ ] Prototype a legacy Direct3D path for compatible Windows hardware.
+- [ ] Research historical Direct3D 6/7/8 support and its practical value.
+- [ ] Prototype Direct3D 9 for compatible legacy Windows targets.
+- [ ] Prototype a modern Direct3D backend for supported Windows systems.
+- [ ] Prototype Vulkan and/or OpenGL on selected Windows/Linux targets.
+- [ ] Research a native Metal backend for supported Apple targets.
+- [ ] Define optional software-rendering capabilities and limits.
 - [ ] Resource and asset management with memory budgets.
 - [ ] Entity and object lifecycle.
 - [ ] Basic physics and collision integration.
@@ -44,7 +53,7 @@
 - [ ] Build and test low-end hardware profiles.
 - [ ] Implement structured error handling and graceful fallback paths.
 
-## Stage 3 — Relay Studio foundations
+## Stage 3 — Relay Studio and cross-platform build foundations
 
 - [ ] Select the editor UI technology.
 - [ ] Build project creation and management.
@@ -53,8 +62,11 @@
 - [ ] Create a basic viewport and object inspector.
 - [ ] Connect the editor to the runtime through documented interfaces.
 - [ ] Define which editor features can run on legacy operating systems.
+- [ ] Design platform export presets and target profiles.
+- [ ] Define architecture-specific builds such as x86, x64, and ARM64 where supported.
+- [ ] Integrate official platform toolchains without attempting to bypass vendor requirements.
 
-## Stage 4 — World editing and gameplay
+## Stage 4 — World editing, 2D, and gameplay
 
 - [ ] Implement map and scene editing foundations.
 - [ ] Define entity properties and definitions.
@@ -63,8 +75,11 @@
 - [ ] Establish C++ gameplay extension interfaces.
 - [ ] Establish C# scripting integration.
 - [ ] Define interoperability between scripting systems.
+- [ ] Prototype the dedicated 2D project workflow.
+- [ ] Implement sprite, animation, tilemap, and 2D physics foundations.
 - [ ] Implement the initial Relay Sandbox project template.
 - [ ] Add the configurable Relay startup sequence.
+- [ ] Prototype action-based input mapping for keyboard, mouse, controller, and touch.
 
 ## Stage 5 — Asset pipeline and SDK
 
@@ -74,6 +89,7 @@
 - [ ] Build the Base SDK packaging.
 - [ ] Publish API documentation and sample projects.
 - [ ] Establish SDK and module versioning.
+- [ ] Add platform-aware asset conversion and validation.
 
 ## Stage 6 — Source compatibility
 
@@ -113,7 +129,18 @@
 - [ ] Add world interaction and simulation budgets.
 - [ ] Validate NPC and world behavior on low-end hardware.
 
-## Stage 9 — Migration and protection
+## Stage 9 — Platform export and compatibility
+
+- [ ] Validate Windows target matrix and renderer/API pairings.
+- [ ] Validate selected Linux distributions and packaging.
+- [ ] Validate selected macOS versions and CPU architectures.
+- [ ] Add Android build/export support with mobile lifecycle and input handling.
+- [ ] Add iOS build/export support with Apple's toolchain, signing, and deployment requirements.
+- [ ] Research console platform support through authorized developer programs.
+- [ ] Add platform-specific UI/input review and validation tools.
+- [ ] Test shared gameplay code across multiple platform builds.
+
+## Stage 10 — Migration and protection
 
 - [ ] Prototype Source-to-Relay migration reporting.
 - [ ] Add asset and map conversion profiles.
@@ -123,13 +150,13 @@
 - [ ] Define opt-in AI integration and project-data privacy requirements.
 - [ ] Begin separate Portal 2 compatibility research only with appropriate rights to the materials used.
 
-## Stage 10 — Preview release
+## Stage 11 — Preview release
 
 - [ ] Complete license and legal review.
 - [ ] Publish SDK, runtime, and component distribution terms.
 - [ ] Prepare sample projects and tutorials.
 - [ ] Validate installation, updates, and project migration.
-- [ ] Test the published operating-system and hardware matrix.
+- [ ] Test the published operating-system, platform, and hardware matrix.
 - [ ] Run developer testing and document known limitations.
 - [ ] Publish a preview only when the project is usable and supportable.
 
