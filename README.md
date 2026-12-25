@@ -4,9 +4,11 @@
 
 > **Project status: Pre-development.** Relay Engine is currently a planned project. The engine, editor, SDK, tools, and runtime described here are design goals—not released or implemented software.
 
-Relay Engine is envisioned as a fully modular C++ game engine inspired by the workflows and strengths of Valve's Source Engine. It aims to provide developers with a familiar, extensible environment for creating games while remaining an independently written engine with its own architecture, tools, runtime, and identity.
+Relay Engine is envisioned as a fully modular C++ game engine inspired by the workflows and strengths of Valve's Source Engine and the accessibility of Clickteam Fusion. It aims to provide developers with a familiar, extensible environment for creating games while remaining an independently written engine with its own architecture, tools, runtime, and identity.
 
-Planned capabilities include Source-inspired map and asset workflows, support for selected Source file formats, C++ and C# scripting, a Clickteam Fusion-inspired Event Editor, traditional entity input/output connections, a customizable game UI framework, a comprehensive SDK, and a strong focus on hardware scalability and legacy compatibility.
+Planned capabilities include Source-inspired map and asset workflows, support for selected Source file formats, C++ and C# scripting, a Clickteam Fusion-inspired Event Editor, traditional entity input/output connections, a customizable game UI framework, a comprehensive SDK, a first-class 2D workflow, pluggable rendering backends, and cross-platform deployment.
+
+Relay also places a strong emphasis on hardware scalability: the goal is to support a minimal legacy runtime profile while allowing newer hardware to use optional advanced features.
 
 The project is intended for use by **SHAPELESS GOAT STUDIOS** and, subject to the eventual licensing and distribution model, other game developers.
 
@@ -21,7 +23,10 @@ Each area has its own README. These documents describe intended designs and may 
 | [Engine Overview](Documentation/Engine/README.md) | The engine's purpose, runtime, major systems, and technical direction. |
 | [Modular Architecture](Documentation/Modularity/README.md) | The plan for making engine systems and tools modular and replaceable. |
 | [Performance and Legacy Compatibility](Documentation/Performance-Compatibility/README.md) | Low-end hardware, CPU/GPU budgets, capability tiers, and the Windows XP SP3 target. |
+| [Platform Support](Documentation/Platform-Support/README.md) | Windows, Linux, macOS, iOS, Android, and the long-term console support strategy. |
+| [Renderer Backends](Documentation/Rendering-Backends/README.md) | Pluggable graphics APIs, Direct3D history, Relay's own renderer, and software rendering. |
 | [Rendering System](Documentation/Rendering/README.md) | Renderer architecture, graphics backends, scalable quality, and legacy rendering. |
+| [2D Development](Documentation/2D-Development/README.md) | A first-class 2D workflow inspired by Clickteam Fusion. |
 | [World Simulation](Documentation/World-Simulation/README.md) | Physics-driven objects, environmental changes, persistence, and world streaming. |
 | [Surface System](Documentation/Surface-System/README.md) | Shared material and surface properties for physics, audio, projectiles, and effects. |
 | [Animation System](Documentation/Animation/README.md) | Skeletal animation, IK, facial animation, ragdolls, and physics blending. |
@@ -35,6 +40,7 @@ Each area has its own README. These documents describe intended designs and may 
 | [Relay Studio](Documentation/Relay-Studio/README.md) | The main development environment and its dockable/standalone tools. |
 | [Development Tools](Documentation/Development-Tools/README.md) | Planned map, model, material, audio, compiling, and inspection tools. |
 | [Scripting and Event Editor](Documentation/Scripting/README.md) | C++, C#, Fusion-inspired event programming, and entity I/O. |
+| [Cross-Platform Export](Documentation/Cross-Platform-Export/README.md) | Build presets, shared gameplay code, platform adapters, and mobile input/UI adaptation. |
 | [Live Development](Documentation/Live-Development/README.md) | Planned hot reload and runtime editing workflows. |
 | [Profiling and Debugging](Documentation/Profiling-Debugging/README.md) | Performance diagnostics, crash reporting, replay, and inspection. |
 | [Testing Framework](Documentation/Testing/README.md) | Automated engine, asset, map, AI, and gameplay tests. |
@@ -72,8 +78,11 @@ Each area has its own README. These documents describe intended designs and may 
 - **Modularity:** Major engine systems and development tools should be replaceable, extensible modules wherever practical.
 - **Developer access:** The planned Base SDK is intended to ship source code for the distributable engine components alongside development tools and APIs. Some separately identified protection components may remain proprietary.
 - **Multiple workflows:** Developers should be able to use C++, C#, a row-and-event-based visual Event Editor, and Source-style entity I/O.
+- **2D and 3D:** Both 2D and 3D games should be first-class project types, with the 2D workflow emphasizing Fusion-inspired visual development.
 - **Customization:** Games should be able to keep Relay's default interface or replace their menus, HUD, startup sequence, and other UI elements.
 - **Scalability:** Relay should scale down to legacy hardware and supported older operating systems while offering optional advanced features on newer systems.
+- **Backend choice:** Developers should be able to select among supported rendering backends, including Relay's own planned renderer.
+- **Cross-platform projects:** Shared game code should be reusable across supported platforms, with platform-specific details handled by adapters, export modules, and explicit overrides where needed.
 - **Graceful degradation:** Missing hardware features should use a documented fallback where practical, not cause an automatic crash.
 - **Compatibility as a feature:** Source format support and migration are goals, not a claim that every Source game will run or convert perfectly.
 - **Respect for creators:** Tools and policies should respect game developers' intellectual property and published permissions.
