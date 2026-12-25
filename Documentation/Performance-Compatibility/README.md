@@ -21,25 +21,16 @@ Relay should use capability detection rather than relying only on operating-syst
 | Legacy | Windows XP SP3, compatible 32-bit hardware and drivers | Minimal runtime, legacy renderer, reduced memory and graphics feature set. |
 | Classic | Later Windows versions and older discrete/integrated GPUs | Broader graphics and audio features with scalable quality. |
 | Modern | Current Windows versions and modern GPUs | Optional modern rendering, compute features, larger worlds, and higher quality. |
+| Mobile | Supported iOS and Android devices | Touch input, mobile lifecycle, memory/thermal budgets, and mobile renderer paths. |
 | Headless | Supported server or test environment without a graphics device | Dedicated server, automated tests, asset validation, or command-line tools where supported. |
 
-The actual operating-system and hardware matrix will be published only after tests confirm it.
+The actual operating-system, device, architecture, and hardware matrix will be published only after tests confirm it.
 
 ## Rendering backends
 
-The renderer should be an abstraction with multiple backends. The engine must not assume that a modern graphics API exists.
+Relay should support multiple graphics backends behind a shared renderer interface. This may include legacy and modern Direct3D, Vulkan, OpenGL/OpenGL ES, Metal, Relay's own renderer, and limited software rendering where practical.
 
-Potential backends include:
-
-- **Legacy Direct3D 9 path:** A possible baseline for compatible Windows XP hardware.
-- **Modern Direct3D path:** Optional newer Windows renderer backends for supported operating systems and drivers.
-- **Vulkan path:** Optional backend for supported operating systems and drivers.
-- **Software or headless fallback:** Limited fallback for tools, tests, or diagnostic rendering where practical. Software rendering should not be assumed to provide acceptable real-time 3D performance.
-
-Microsoft documents DirectX 9.0c for Windows XP and notes that DirectX 10 is not available on XP. Current Vulkan Windows platform guidance lists Windows 7 and later, not Windows XP. Relay therefore needs a separate legacy path if XP support is retained:
-- [Microsoft: DirectX versions by Windows version](https://support.microsoft.com/en-us/windows/hardware/display-graphics/how-to-install-the-latest-version-of-directx)
-- [Microsoft: DirectX 9 FAQ](https://learn.microsoft.com/en-us/windows/win32/dxtecharts/directx-9-frequently-asked-questions)
-- [Khronos Vulkan platform support](https://docs.vulkan.org/guide/latest/platforms.html)
+DirectX 6.1 is a DirectX SDK/runtime release label, not a current-style Direct3D API version. Relay's historical compatibility research should identify individual Direct3D interfaces accurately. See [Renderer Backends](../Rendering-Backends/README.md) for the planned API families and platform constraints.
 
 Modern rendering features must be optional. A game should be able to select a compatible renderer and feature profile rather than fail at startup because a newer API is missing.
 
@@ -67,40 +58,19 @@ The engine should avoid pinning critical work to one core. A future task schedul
 
 ### GPU scheduling
 
-The renderer should:
-
-- Detect the actual GPU and supported features.
-- Use capability-based rendering paths.
-- Keep GPU work within a configurable frame budget.
-- Avoid unnecessary CPU/GPU synchronization.
-- Avoid transferring large amounts of data for workloads that are cheaper on the CPU.
-- Use lower-cost paths on integrated GPUs.
-- Offer a CPU fallback for selected non-graphics tasks when practical.
-- Report when a feature is unavailable rather than crashing.
+The renderer should detect the GPU and supported features, use capability-based rendering paths, keep work within configurable budgets, avoid unnecessary CPU/GPU synchronization, use lower-cost paths on integrated GPUs, and report unavailable features instead of crashing.
 
 ## Integrated graphics and shared memory
 
-An integrated GPU may share system memory and CPU package power/thermal limits. Relay should detect the available graphics capabilities and adapt quality, texture sizes, render targets, shadow quality, effects, and workload budgets.
+An integrated GPU may share system memory and CPU package power/thermal limits. Relay should detect available graphics capabilities and adapt quality, texture sizes, render targets, shadow quality, effects, and workload budgets.
 
 A system with integrated graphics should not be treated as if it had the same dedicated memory bandwidth as a discrete GPU. At the same time, Relay should not disable all GPU acceleration merely because the GPU is integrated.
 
 ## Scalability controls
 
-Games should be able to provide quality presets and granular controls such as:
+Games should be able to provide quality presets and granular controls such as resolution, render scale, texture and streaming budgets, shadows, lighting, reflections, particles, model detail, draw distance, physics update rates, NPC/AI budgets, audio voice limits, and background streaming budgets.
 
-- Resolution and render scale.
-- Texture quality and streaming budgets.
-- Shadow quality and distance.
-- Lighting and reflection quality.
-- Particle and effect density.
-- Model and world detail.
-- Draw distance and level of detail.
-- Physics update rate and object limits.
-- NPC count and AI update budgets.
-- Audio voice limits and DSP quality.
-- Background streaming and prefetching budgets.
-
-The engine should also provide automatic recommendations based on detected capabilities, while allowing the player or developer to override them.
+The engine should also provide automatic recommendations based on detected capabilities, while allowing the developer and player to override them.
 
 ## Memory and resource budgets
 
@@ -110,52 +80,37 @@ If the system approaches a configured budget, Relay should reduce optional work,
 
 ## Reliability and graceful degradation
 
-The goal is to minimize stalls, lag, and crashes, but no engine can guarantee zero lag or zero crashes on every possible hardware and driver combination.
+The goal is to minimize stalls, lag, and crashes, but no engine can guarantee zero lag or zero crashes on every possible hardware, driver, operating system, and device combination.
 
-Relay should be designed to fail safely:
-
-- Validate hardware and driver capabilities at startup.
-- Use fallback paths when optional features fail.
-- Detect device loss and recover where supported.
-- Validate assets and configuration before loading.
-- Use bounded queues and memory budgets.
-- Isolate optional modules where practical.
-- Capture useful crash and diagnostic information.
-- Never treat a missing modern feature as a fatal error when a supported fallback exists.
+Relay should validate capabilities at startup, use fallback paths where practical, detect device loss, validate assets, use bounded queues, isolate optional modules where practical, and capture useful diagnostics.
 
 ## Legacy operating-system support
 
-Windows XP SP3 is a planned minimum target, not a claim of current compatibility. XP reached end of support on April 8, 2014:
+Windows XP SP3 is a planned minimum target for a minimal runtime profile, not a claim of current compatibility. XP reached end of support on April 8, 2014:
 - [Microsoft Windows XP lifecycle](https://learn.microsoft.com/lifecycle/products/windows-xp)
 
-The project must separately validate:
+The project must separately validate runtime, renderer, driver, audio, input, compiler/runtime, installer, and security compatibility.
 
-- Runtime compatibility.
-- Renderer and graphics driver compatibility.
-- Audio and input compatibility.
-- C/C++ runtime and compiler compatibility.
-- Installer and packaging compatibility.
-- Editor and SDK compatibility.
-- Security implications of running on unsupported operating systems.
+Microsoft's current documentation notes that Visual Studio 2019 and later default toolsets do not include Windows XP targeting; the Visual Studio 2017 v141_xp toolset is available for XP-targeted C++ development:
+- [Microsoft: Configuring Programs for Windows XP](https://learn.microsoft.com/en-us/cpp/build/configuring-programs-for-windows-xp)
 
-The minimal game runtime is the first priority for legacy compatibility. Relay Studio and optional advanced tools may have additional requirements if their UI frameworks or dependencies cannot support XP. Such requirements must be clearly documented, and a modern editor should still be able to build a game for the legacy runtime when the target profile supports it.
+The minimal game runtime is the first priority for legacy compatibility. Relay Studio and optional advanced tools may have additional requirements. A modern editor should still be able to build for a supported legacy runtime target when the project configuration permits it.
+
+## Cross-platform performance
+
+Mobile and console-class hardware require additional platform-specific budgets. Mobile profiles should account for shared memory, thermal throttling, battery use, suspend/resume, and touch interaction. Console profiles must be based on authorized platform SDKs and actual target hardware.
+
+See [Platform Support](../Platform-Support/README.md) and [Cross-Platform Export](../Cross-Platform-Export/README.md).
 
 ## Testing matrix
 
-A future test lab should include:
-
-- Single-core and dual-core CPU configurations where available.
-- Older multi-core CPUs.
-- Integrated and discrete GPUs.
-- Low-memory configurations.
-- Different graphics driver versions.
-- XP SP3 and later Windows versions.
-- CPU-only or headless test modes for non-rendering components.
-- Long-running stability and resource-leak tests.
+A future test lab should include single-core/dual-core configurations where available, older multi-core CPUs, integrated/discrete GPUs, low-memory configurations, different drivers, XP SP3 and later Windows versions, supported Linux/macOS/mobile targets, headless tests, and long-running stability tests.
 
 ## Related documentation
 
-- [Rendering System](../Rendering/README.md)
+- [Platform Support](../Platform-Support/README.md)
+- [Cross-Platform Export](../Cross-Platform-Export/README.md)
+- [Renderer Backends](../Rendering-Backends/README.md)
 - [Profiling and Debugging](../Profiling-Debugging/README.md)
 - [Testing Framework](../Testing/README.md)
 - [Development Roadmap](../../ROADMAP.md)
