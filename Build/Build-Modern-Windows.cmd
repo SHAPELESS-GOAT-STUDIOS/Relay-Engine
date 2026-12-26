@@ -10,7 +10,7 @@ if not exist "%VSWHERE%" (
   echo ERROR: vswhere.exe was not found. Install Visual Studio 2026.
   exit /b 1
 )
-for /f "usebackq tokens=*" %%i in (`"%VSWHERE%" -latest -products * -requires Microsoft.Component.MSBuild -property installationPath`) do set "VSINSTALL=%%i"
+for /f "usebackq tokens=*" %%i in (\`"%VSWHERE%" -latest -products * -requires Microsoft.Component.MSBuild -property installationPath\`) do set "VSINSTALL=%%i"
 if not defined VSINSTALL (
   echo ERROR: Visual Studio installation path was not found.
   exit /b 1
@@ -36,7 +36,9 @@ if not exist "%RELAY_QT_ROOT%\plugins\platforms\qwindows.dll" (
   exit /b 1
 )
 echo Building Relay Modern UI Preview with Visual Studio 2026 v145 (%CONFIG%)...
-"%MSBUILD%" "%ROOT%\RelayEngine.sln" /m /t:RelayModern /p:Configuration=%CONFIG% /p:Platform=x64 /p:RelayQtRoot="%RELAY_QT_ROOT%" /p:SolutionDir="%ROOT%\"
+rem Do not override SolutionDir. MSBuild sets it from the solution path.
+rem A quoted value ending in a backslash can escape the closing quote in cmd.exe.
+"%MSBUILD%" "%ROOT%\RelayEngine.sln" /m /t:RelayModern /p:Configuration=%CONFIG% /p:Platform=x64 /p:RelayQtRoot="%RELAY_QT_ROOT%"
 if errorlevel 1 exit /b 1
 echo.
 echo Modern UI preview built under:

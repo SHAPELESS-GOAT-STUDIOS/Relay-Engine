@@ -30,7 +30,7 @@ Configurations:
 - Modern-Debug | x64
 - Modern-Release | x64
 
-The modern target uses the Visual Studio 2026 v145 toolset.
+The modern target uses the Visual Studio 2026 v145 platform toolset.
 
 Windows XP cannot be targeted with the current v145 toolset. Microsoft documents the v141_xp toolset (from Visual Studio 2017) as the supported compiler toolset for XP-targeted projects. Visual Studio 2026 is the IDE, but the legacy configuration invokes the installed v141_xp compiler toolset. See:
 - https://learn.microsoft.com/en-us/cpp/build/configuring-programs-for-windows-xp
@@ -40,9 +40,9 @@ Windows XP cannot be targeted with the current v145 toolset. Microsoft documents
 
 The project uses this default Qt path:
 
-C:\Qt\6.10.2\msvc2022_64
+`C:\Qt\6.10.2\msvc2022_64`
 
-You can override it by defining the MSBuild property or environment variable RELAY_QT_ROOT to point to your Qt MSVC 2022 x64 directory.
+You can override it by defining the MSBuild property or environment variable `RELAY_QT_ROOT` to point to your Qt MSVC 2022 x64 directory.
 
 Qt 6.10 prebuilt Windows packages target Windows 10 (1809 or later) and Windows 11. The modern UI will not run on Windows XP, Vista, 7, or 8.1 with this Qt package.
 
@@ -57,7 +57,9 @@ Run from a Developer Command Prompt or ordinary Command Prompt. The optional fir
 - `Build\Build-All.cmd Release`
 - `Build\Clean.cmd`
 
-The scripts locate the Visual Studio installation and MSBuild using Visual Studio's vswhere.exe.
+The scripts locate the Visual Studio installation and MSBuild using Visual Studio's `vswhere.exe`.
+
+**Important:** The scripts do not pass `SolutionDir` manually. MSBuild derives it from the solution file path. Passing a quoted path that ends in a backslash through `cmd.exe` can cause the final quote to be parsed incorrectly.
 
 ## Output layout
 
