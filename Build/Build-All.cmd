@@ -1,9 +1,15 @@
 @echo off
 setlocal
-call "%~dp0Build-Legacy-XP.cmd"
-if errorlevel 1 echo Legacy XP build failed. Modern build will still be attempted.
-call "%~dp0Build-Modern-Windows.cmd"
-if errorlevel 1 exit /b %errorlevel%
-echo.
-echo Build pass finished. Check the Legacy XP output separately if that step failed.
-exit /b 0
+set "RESULT=0"
+call "%~dp0Build-Legacy-XP.cmd" %1
+if errorlevel 1 set "RESULT=1"
+call "%~dp0Build-Modern-Windows.cmd" %1
+if errorlevel 1 set "RESULT=1"
+if "%RESULT%"=="0" (
+  echo.
+  echo Both requested UI builds completed.
+) else (
+  echo.
+  echo One or more UI builds failed. Review the output above.
+)
+exit /b %RESULT%

@@ -65,6 +65,10 @@ Each area has its own README. These documents describe intended designs and may 
 
 | Document | Description |
 |---|---|
+| [GUI Demonstration Build](README-GUI-PREVIEW.md) | Visual Studio solution, modern/legacy UI hosts, standalone tool previews, and build instructions. |
+
+| Document | Description |
+|---|---|
 | [Legal Documents](Legal/README.md) | Licensing notes and the preliminary EULA draft. |
 | [Development Roadmap](ROADMAP.md) | Proposed development stages and milestones. |
 | [Contributing](CONTRIBUTING.md) | Current expectations for discussion and future contributions. |

@@ -11,6 +11,10 @@
 - [x] Document the initial project vision and systems.
 - [x] Add design documents for the expanded engine systems and compatibility goals.
 - [x] Document planned 2D, cross-platform, and renderer-backend directions.
+- [x] Commit the initial Visual Studio 2026 GUI-only solution and legacy/modern UI host source.
+- [ ] Build both UI variants on Windows and resolve compiler/linker issues.
+- [ ] Test the legacy Win32 preview on Windows XP SP3 and later Windows versions.
+- [ ] Test the Qt preview on Windows 10 1809 and Windows 11.
 - [ ] Review and refine the repository documentation.
 - [ ] Select the initial source-distribution and proprietary licensing model.
 - [ ] Define the first supported platform and exact OS/hardware matrix.
