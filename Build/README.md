@@ -48,14 +48,16 @@ Qt 6.10 prebuilt Windows packages target Windows 10 (1809 or later) and Windows 
 
 ## Build scripts
 
-Run from a Developer Command Prompt or ordinary Command Prompt:
+Run from a Developer Command Prompt or ordinary Command Prompt. The optional first argument selects the configuration; Release is the default:
 
-- Build\Build-Modern-Windows.cmd
-- Build\Build-Legacy-XP.cmd
-- Build\Build-All.cmd
-- Build\Clean.cmd
+- `Build\Build-Modern-Windows.cmd Debug`
+- `Build\Build-Modern-Windows.cmd Release`
+- `Build\Build-Legacy-XP.cmd Debug`
+- `Build\Build-Legacy-XP.cmd Release`
+- `Build\Build-All.cmd Release`
+- `Build\Clean.cmd`
 
-The scripts locate MSBuild using Visual Studio's vswhere.exe.
+The scripts locate the Visual Studio installation and MSBuild using Visual Studio's vswhere.exe.
 
 ## Output layout
 
@@ -65,16 +67,24 @@ Compiled output is kept out of the source tree:
       WindowsXP/
         x86/
           LegacyXP-Debug/
+            RelayStudio.exe
+            Tools/
           LegacyXP-Release/
+            RelayStudio.exe
             Tools/
             Resources/
       Windows10-11/
         x64/
           Modern-Debug/
-          Modern-Release/
+            RelayStudio.exe
             Tools/
-            Resources/
             platforms/
+            Resources/
+          Modern-Release/
+            RelayStudio.exe
+            Tools/
+            platforms/
+            Resources/
     Intermediate/
       RelayLegacyXP/
       RelayModern/
