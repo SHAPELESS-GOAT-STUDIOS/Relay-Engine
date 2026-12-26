@@ -61,11 +61,21 @@ Each area has its own README. These documents describe intended designs and may 
 | [Modding](Documentation/Modding/README.md) | Planned game modification, extension, packaging, and distribution workflows. |
 | [Project Protection](Documentation/Protection/README.md) | Developer-controlled project protection, Allow Decomp, and AI policy goals. |
 
-### Legal and project planning
+### GUI demonstration and repository files
 
 | Document | Description |
 |---|---|
-| [GUI Demonstration Build](README-GUI-PREVIEW.md) | Visual Studio solution, modern/legacy UI hosts, standalone tool previews, and build instructions. |
+| [GUI Preview Design](Documentation/GUI-Preview/README.md) | Application catalog, frontend variants, docking behavior, and UI demo scope. |
+| [GUI Preview Overview](README-GUI-PREVIEW.md) | Quick overview of the initial Visual Studio solution and applications. |
+| [Build Instructions](Build/README.md) | Visual Studio 2026 configurations, dependencies, and output layout. |
+| [Source Tree](src/README.md) | Overview of modern and legacy application source directories. |
+| [Modern UI Host](src/Modern/README.md) | Qt 6 Windows 10/11 frontend. |
+| [Legacy UI Host](src/Legacy/README.md) | Native Win32 Windows XP-compatible frontend. |
+| [Resource Files](Resources/README.md) | Branding, themes, icons, layouts, and localization. |
+| [Branding Resources](Resources/Branding/README.md) | Relay and studio branding placeholders. |
+| [Icon Resources](Resources/Icons/README.md) | Planned original application icon resources. |
+
+### Legal and project planning
 
 | Document | Description |
 |---|---|

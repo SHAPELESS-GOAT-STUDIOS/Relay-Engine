@@ -1,9 +1,10 @@
-#define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include <commctrl.h>
 #include <shellapi.h>
 #include <string>
 #include <cwchar>
+#include <wchar.h>
+#include <string.h>
 
 #pragma comment(lib, "Comctl32.lib")
 #pragma comment(lib, "Shell32.lib")
