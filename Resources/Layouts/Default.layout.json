@@ -1,0 +1,16 @@
+{
+  "name": "Relay Studio Default",
+  "status": "UI demonstration layout",
+  "description": "Planned default docking layout for the first Relay Studio interface prototype.",
+  "visiblePanels": [
+    "WorldExplorer",
+    "AssetBrowser",
+    "Inspector",
+    "Output"
+  ],
+  "centerTabs": [
+    "Welcome",
+    "MapWorkspace"
+  ],
+  "notes": "The runtime and editor persistence systems are not implemented. This file is a layout design placeholder."
+}

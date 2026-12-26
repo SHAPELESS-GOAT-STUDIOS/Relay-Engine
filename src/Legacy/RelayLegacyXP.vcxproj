@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="LegacyXP-Debug|Win32"><Configuration>LegacyXP-Debug</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="LegacyXP-Release|Win32"><Configuration>LegacyXP-Release</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{1A7C0C7F-A140-4219-BB1A-0346FDC47E90}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword><RootNamespace>RelayLegacyXP</RootNamespace>
+    <WindowsTargetPlatformVersion>7.1A</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='LegacyXP-Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType><UseDebugLibraries>true</UseDebugLibraries><PlatformToolset>v141_xp</PlatformToolset><CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='LegacyXP-Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType><UseDebugLibraries>false</UseDebugLibraries><PlatformToolset>v141_xp</PlatformToolset><CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <OutDir>$(SolutionDir)bin\WindowsXP\x86\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)Intermediate\RelayLegacyXP\$(Configuration)\$(Platform)\</IntDir>
+    <TargetName>RelayStudio</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel><Optimization>Disabled</Optimization><SDLCheck>true</SDLCheck><ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp14</LanguageStandard><ExceptionHandling>Sync</ExceptionHandling><RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;UNICODE;_UNICODE;WINVER=0x0501;_WIN32_WINNT=0x0501;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalOptions>/DWIN32_LEAN_AND_MEAN %(AdditionalOptions)</AdditionalOptions><DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem><SubSystemVersion>5.01</SubSystemVersion><TargetMachine>MachineX86</TargetMachine>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>Comctl32.lib;Shell32.lib;User32.lib;Gdi32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>if not exist "$(OutDir)Tools" mkdir "$(OutDir)Tools"
+if not exist "$(OutDir)Resources" xcopy /E /I /Y "$(SolutionDir)Resources" "$(OutDir)Resources" &gt;nul
+copy /Y "$(TargetPath)" "$(OutDir)Tools\RelayMapEditor.exe" &gt;nul
+copy /Y "$(TargetPath)" "$(OutDir)Tools\RelayModelViewer.exe" &gt;nul
+copy /Y "$(TargetPath)" "$(OutDir)Tools\RelayMaterialEditor.exe" &gt;nul
+copy /Y "$(TargetPath)" "$(OutDir)Tools\RelayTextureTools.exe" &gt;nul
+copy /Y "$(TargetPath)" "$(OutDir)Tools\RelaySoundEditor.exe" &gt;nul
+copy /Y "$(TargetPath)" "$(OutDir)Tools\RelayUIDesigner.exe" &gt;nul
+copy /Y "$(TargetPath)" "$(OutDir)Tools\RelayCompiler.exe" &gt;nul
+copy /Y "$(TargetPath)" "$(OutDir)Tools\RelaySDKManager.exe" &gt;nul
+copy /Y "$(TargetPath)" "$(OutDir)Tools\RelaySourceMigration.exe" &gt;nul
+copy /Y "$(TargetPath)" "$(OutDir)Tools\RelayDecompiler.exe" &gt;nul
+copy /Y "$(TargetPath)" "$(OutDir)Tools\RelayModuleManager.exe" &gt;nul
+copy /Y "$(TargetPath)" "$(OutDir)Tools\RelayAssetBrowser.exe" &gt;nul
+copy /Y "$(TargetPath)" "$(OutDir)Tools\RelayGamePreview.exe" &gt;nul
+copy /Y "$(TargetPath)" "$(OutDir)Tools\RelayProjectManager.exe" &gt;nul
+copy /Y "$(TargetPath)" "$(OutDir)Tools\RelayProfiler.exe" &gt;nul
+copy /Y "$(TargetPath)" "$(OutDir)Tools\RelayAIDebugger.exe" &gt;nul
+copy /Y "$(TargetPath)" "$(OutDir)Tools\RelayNavigationDebugger.exe" &gt;nul
+copy /Y "$(TargetPath)" "$(OutDir)Tools\RelayAnimationEditor.exe" &gt;nul
+copy /Y "$(TargetPath)" "$(OutDir)Tools\RelaySurfaceEditor.exe" &gt;nul</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup><ClCompile Include="RelayLegacyShell.cpp" /></ItemGroup>
+  <ItemGroup><None Include="..\..\Resources\Branding\relay-branding.ini" /><None Include="..\..\Resources\Layouts\Default.layout.json" /></ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
