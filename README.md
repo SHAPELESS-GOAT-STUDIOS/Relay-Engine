@@ -28,6 +28,7 @@ Each area has its own README. These documents describe intended designs and may 
 | [Rendering System](Documentation/Rendering/README.md) | Renderer architecture, graphics backends, scalable quality, and legacy rendering. |
 | [2D Development](Documentation/2D-Development/README.md) | A first-class 2D workflow inspired by Clickteam Fusion. |
 | [World Simulation](Documentation/World-Simulation/README.md) | Physics-driven objects, environmental changes, persistence, and world streaming. |
+| [Map Editing and Map Formats](Documentation/Map-Formats/README.md) | Brashlex's planned dual-engine workflow and the VMF/BSP and RLF/DLE map pipelines. |
 | [Surface System](Documentation/Surface-System/README.md) | Shared material and surface properties for physics, audio, projectiles, and effects. |
 | [Animation System](Documentation/Animation/README.md) | Skeletal animation, IK, facial animation, ragdolls, and physics blending. |
 | [Audio System](Documentation/Audio/README.md) | Spatial audio, soundscapes, acoustic effects, and sound authoring. |
@@ -39,6 +40,7 @@ Each area has its own README. These documents describe intended designs and may 
 |---|---|
 | [Relay Studio](Documentation/Relay-Studio/README.md) | The main development environment and its dockable/standalone tools. |
 | [Development Tools](Documentation/Development-Tools/README.md) | Planned map, model, material, audio, compiling, and inspection tools. |
+| [Asset Formats and External Tools](Documentation/Asset-Formats/README.md) | Relay's planned native asset formats, Blender export workflow, and independently maintained format projects. |
 | [Scripting and Event Editor](Documentation/Scripting/README.md) | C++, C#, Fusion-inspired event programming, and entity I/O. |
 | [Cross-Platform Export](Documentation/Cross-Platform-Export/README.md) | Build presets, shared gameplay code, platform adapters, and mobile input/UI adaptation. |
 | [Live Development](Documentation/Live-Development/README.md) | Planned hot reload and runtime editing workflows. |
@@ -85,6 +87,19 @@ Each area has its own README. These documents describe intended designs and may 
 | [Code of Conduct](CODE_OF_CONDUCT.md) | Community participation guidelines. |
 | [Security Policy](SECURITY.md) | How to report potential security issues. |
 | [Preliminary EULA](Legal/RELAY-EULA-DRAFT.md) | A non-final draft for planning purposes only. |
+
+
+## External tools and format projects
+
+Relay is intended to work with selected external creation tools and independently maintained file-format projects. These projects have their own releases, SDKs, licenses, and support policies; linking to them does not mean they are included in Relay or maintained by the Relay repository.
+
+| Project | Role in the Relay workflow | Link |
+|---|---|---|
+| [Blender](https://www.blender.org/) | External 3D authoring application. Relay plans to provide an exporter rather than build a separate modelling application. | [Official website](https://www.blender.org/) |
+| MozAluz RBGI Tools | Official applications for viewing and editing `.RBGI` files. | [Tools website](https://sonicfantech.org/Site/MozAluz-RBGITools/) |
+| RBGI Format SDK | Public SDK / shared format library for reading, writing, and validating `.RBGI` files. | [GitHub repository](https://github.com/sonicFanTech/RBGIFormat-SDK) |
+
+See [Asset Formats and External Tools](Documentation/Asset-Formats/README.md) for the planned Relay format ecosystem, and [Map Editing and Map Formats](Documentation/Map-Formats/README.md) for Brashlex's planned Source 1 and Relay map workflows.
 
 ## Important project principles
 
