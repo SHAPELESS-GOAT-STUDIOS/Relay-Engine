@@ -41,6 +41,7 @@ Each area has its own README. These documents describe intended designs and may 
 | [Relay Studio](Documentation/Relay-Studio/README.md) | The main development environment and its dockable/standalone tools. |
 | [Development Tools](Documentation/Development-Tools/README.md) | Planned map, model, material, audio, compiling, and inspection tools. |
 | [Asset Formats and External Tools](Documentation/Asset-Formats/README.md) | Relay's planned native asset formats, Blender export workflow, and independently maintained format projects. |
+| [Relay File Format Catalog](Documentation/File-Formats/README.md) | Master catalogue of project/editor files, tool authoring formats, compiled runtime formats, packages, saves, and generated data. |
 | [Scripting and Event Editor](Documentation/Scripting/README.md) | C++, C#, Fusion-inspired event programming, and entity I/O. |
 | [Cross-Platform Export](Documentation/Cross-Platform-Export/README.md) | Build presets, shared gameplay code, platform adapters, and mobile input/UI adaptation. |
 | [Live Development](Documentation/Live-Development/README.md) | Planned hot reload and runtime editing workflows. |
