@@ -40,8 +40,10 @@ Relay should record which versions are supported, reject unknown or malformed in
 
 VMF and BSP serve different purposes:
 
-- VMF is an editable map source format used by Hammer.
+- VMF is an editable map source format used by Hammer and compatible editors.
 - BSP is a compiled map format used by Source games.
+
+Brashlex 2013 ++ is intended to support this Source 1 workflow while also serving as Relay Engine's map editor. Its Source 1 document and build pipeline remain separate from Relay's native `.RLF` and `.DLE` pipeline; see [Map Editing and Map Formats](../Map-Formats/README.md).
 
 Importing a BSP does not recreate the original editable VMF in every case. Some source editing information may not exist in a compiled map.
 
@@ -71,5 +73,7 @@ Format support does not grant permission to redistribute copyrighted games, asse
 ## Related documents
 
 - [Source Migration Tool](../Source-Migration/README.md)
+- [Map Editing and Map Formats](../Map-Formats/README.md)
+- [Asset Formats and External Tools](../Asset-Formats/README.md)
 - [Development Tools](../Development-Tools/README.md)
 - [Base SDK and Game SDKs](../SDK/README.md)
