@@ -8,6 +8,8 @@
 
 Relay is intended to have its own asset formats while remaining able to work with selected external tools and independently maintained format projects. The formats should have clearly separated responsibilities for authoring, project organization, runtime assets, and packaged game data.
 
+For the wider catalogue—including main-editor workspace files, tool-specific authoring documents, runtime counterparts, save data, and generated files—see the [Relay Engine File Format Catalog](../File-Formats/README.md). This page focuses on the established RBGI integration and the high-level Relay asset-format plan.
+
 ## Existing external format: RBGI
 
 **.RBGI — Render Background Image** is an independently maintained image format with its own official viewer/editor applications and a public format SDK.
