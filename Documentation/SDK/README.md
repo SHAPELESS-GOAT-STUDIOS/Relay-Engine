@@ -52,6 +52,14 @@ The Modding SDK is intended for developers who want to create compatible content
 
 Possible capabilities include map creation, asset import, custom entities, gameplay extensions, package creation, and supported UI customization. Actual permissions depend on the game developer's published modding terms and project configuration.
 
+## External format SDKs
+
+Relay may use independently maintained format SDKs when their APIs, licenses, and platform requirements are compatible with the engine. These dependencies should be version-pinned and documented separately from the Relay SDK itself.
+
+One planned integration is the public [RBGI Format SDK](https://github.com/sonicFanTech/RBGIFormat-SDK), which provides the format layer for loading, saving, and validating `.RBGI` files. The official [MozAluz RBGI Viewer and Editor](https://sonicfantech.org/Site/MozAluz-RBGITools/) are separate applications and are not part of the Relay SDK.
+
+See [Asset Formats and External Tools](../Asset-Formats/README.md) for the current planned format list and external project references.
+
 ## SDK versioning
 
 SDK releases should be matched to engine versions and declare:
